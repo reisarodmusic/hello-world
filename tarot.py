@@ -86,11 +86,13 @@ def main():
     parser.add_argument(
         "--tirada",
         choices=["una", "tres", "cruz"],
-        default="una",
-        help="Tipo de tirada: una carta, tres cartas o cruz celta (por defecto: una)",
+        default=None,
+        help="Tipo de tirada: una carta, tres cartas o cruz celta "
+        "(si no se especifica, se elige una al azar)",
     )
     args = parser.parse_args()
-    mostrar_tirada(args.tirada)
+    tipo = args.tirada or random.choice(list(TIRADAS))
+    mostrar_tirada(tipo)
 
 
 if __name__ == "__main__":
